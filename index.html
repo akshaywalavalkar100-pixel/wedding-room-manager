@@ -1,46 +1,269 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>Wedding Room Manager</title>
+
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#202b3c;font-family:Arial,sans-serif}header{background:#17365d;color:#fff;padding:22px 18px;text-align:center}h1{font-size:22px;margin:0 0 6px}header p{margin:0;font-size:14px}.wrap{max-width:1050px;margin:22px auto;padding:0 14px}.panel{background:#fff;border:1px solid #e1e6ee;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 8px #1b355410}.center{text-align:center}.muted{color:#687586;font-size:14px}.error{color:#b3261e}.hidden{display:none!important}#appFrame{width:100%;height:84vh;min-height:650px;border:0;border-radius:12px;background:#fff}button{border:0;border-radius:8px;padding:10px 16px;background:#174ea6;color:#fff;font-weight:600;cursor:pointer}
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f4f7fb;
+  color:#202b3c;
+  font-family:Arial,sans-serif;
+}
+
+header{
+  background:#17365d;
+  color:#fff;
+  padding:22px 18px;
+  text-align:center;
+}
+
+h1{
+  font-size:22px;
+  margin:0 0 6px;
+}
+
+header p{
+  margin:0;
+  font-size:14px;
+}
+
+.wrap{
+  max-width:1050px;
+  margin:22px auto;
+  padding:0 14px;
+}
+
+.panel{
+  background:#fff;
+  border:1px solid #e1e6ee;
+  border-radius:14px;
+  padding:20px;
+  margin-bottom:16px;
+  box-shadow:0 2px 8px #1b355410;
+}
+
+.center{text-align:center}
+
+.muted{
+  color:#687586;
+  font-size:14px;
+}
+
+.error{color:#b3261e}
+
+.hidden{display:none!important}
+
+#appFrame{
+  width:100%;
+  height:84vh;
+  min-height:650px;
+  border:0;
+  border-radius:12px;
+  background:#fff;
+}
+
+button{
+  border:0;
+  border-radius:8px;
+  padding:10px 16px;
+  background:#174ea6;
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#0b57d0;
+}
+
+.icon{
+  width:20px;
+  height:20px;
+  vertical-align:middle;
+  stroke-width:2;
+}
+
+.icon-lg{
+  width:30px;
+  height:30px;
+}
+
+.title-icon{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+}
+
+.login-icon{
+  color:#174ea6;
+  margin:12px auto;
+}
+
+.logout-button{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+
+@media(max-width:600px){
+  header{padding:18px 12px}
+  .wrap{margin:12px auto}
+  .panel{padding:16px}
+  #appFrame{height:80vh;min-height:600px}
+}
 </style>
 </head>
+
 <body>
-<header><h1>Wedding Room Manager</h1><p>Ekta &amp; Abhishek · 4–5 December 2026 · Kudal</p></header>
+
+<header>
+  <div class="title-icon">
+    <i data-lucide="bed-double" class="icon icon-lg"></i>
+    <h1>Wedding Room Manager</h1>
+  </div>
+
+  <p>Ekta &amp; Abhishek · 4–5 December 2026 · Kudal</p>
+</header>
+
 <div class="wrap">
-<section id="login" class="panel center"><h2>Room management sign-in</h2><p class="muted">Use a Gmail account approved by the administrator.</p><div id="googleButton"></div><p id="error" class="error"></p></section>
-<section id="app" class="hidden"><iframe id="appFrame" title="Wedding Room Manager"></iframe><div class="panel center"><button id="logout" type="button">Sign out</button></div></section>
+
+<section id="login" class="panel center">
+
+  <i data-lucide="shield-check" class="icon icon-lg login-icon"></i>
+
+  <h2>Room management sign-in</h2>
+
+  <p class="muted">
+    Use a Gmail account approved by the administrator.
+  </p>
+
+  <div id="googleButton"></div>
+
+  <p id="error" class="error"></p>
+
+</section>
+
+<section id="app" class="hidden">
+
+  <iframe
+    id="appFrame"
+    title="Wedding Room Manager">
+  </iframe>
+
+  <div class="panel center">
+
+    <button id="logout" type="button" class="logout-button">
+      <i data-lucide="log-out" class="icon"></i>
+      Sign out
+    </button>
+
+  </div>
+
+</section>
+
 </div>
+
 <script>
-// This is the existing Web OAuth Client ID and deployed Apps Script URL.
-const GOOGLE_CLIENT_ID = '38582337470-d6gr685dkr21urijpdk8s3fd7t6h77a0.apps.googleusercontent.com';
-const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwcTKmuyScnVyu-ClRakTTTd07ZyaQHIulexbjY0DPu4qIMMLsrcUNwuzacfLFbI2K0/exec';
+
+// Existing OAuth Client ID
+const GOOGLE_CLIENT_ID =
+'38582337470-d6gr685dkr21urijpdk8s3fd7t6h77a0.apps.googleusercontent.com';
+
+// Existing Apps Script URL
+const APPS_SCRIPT_WEB_APP_URL =
+'https://script.google.com/macros/s/AKfycbwcTKmuyScnVyu-ClRakTTTd07ZyaQHIulexbjY0DPu4qIMMLsrcUNwuzacfLFbI2K0/exec';
+
 const frame = document.getElementById('appFrame');
+
 function onCredential(response){
-  if(!response || !response.credential){document.getElementById('error').textContent='Google did not return a sign-in credential. Please try again.';return;}
-  document.getElementById('error').textContent='';
+
+  if(!response || !response.credential){
+
+    document.getElementById('error').textContent =
+      'Google did not return a sign-in credential. Please try again.';
+
+    return;
+  }
+
+  document.getElementById('error').textContent = '';
+
   document.getElementById('login').classList.add('hidden');
+
   document.getElementById('app').classList.remove('hidden');
-  // Pass the token as a URL fragment, not postMessage. The fragment is not
-  // included in HTTP requests and is removed immediately by Apps Script UI.
+
   const target = new URL(APPS_SCRIPT_WEB_APP_URL);
-  target.searchParams.set('wrm_token', response.credential);
+
+  target.searchParams.set(
+    'wrm_token',
+    response.credential
+  );
+
   frame.src = target.toString();
 }
+
 function initGoogle(){
-  if(!window.google?.accounts?.id){setTimeout(initGoogle,150);return;}
-  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onCredential,auto_select:false});
-  google.accounts.id.renderButton(document.getElementById('googleButton'),{theme:'outline',size:'large',text:'signin_with',shape:'rectangular'});
+
+  if(!window.google?.accounts?.id){
+
+    setTimeout(initGoogle,150);
+
+    return;
+  }
+
+  google.accounts.id.initialize({
+
+    client_id:GOOGLE_CLIENT_ID,
+
+    callback:onCredential,
+
+    auto_select:false
+
+  });
+
+  google.accounts.id.renderButton(
+
+    document.getElementById('googleButton'),
+
+    {
+      theme:'outline',
+      size:'large',
+      text:'signin_with',
+      shape:'rectangular'
+    }
+
+  );
 }
+
 document.getElementById('logout').addEventListener('click',()=>{
+
   frame.src='about:blank';
+
   document.getElementById('app').classList.add('hidden');
+
   document.getElementById('login').classList.remove('hidden');
-  try{google.accounts.id.disableAutoSelect();}catch(e){}
+
+  try{
+    google.accounts.id.disableAutoSelect();
+  }catch(e){}
+
 });
+
 window.addEventListener('load',initGoogle);
+
+// Render Lucide icons
+lucide.createIcons();
+
 </script>
-</body></html>
+
+</body>
+</html>
